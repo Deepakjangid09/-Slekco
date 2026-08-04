@@ -1,11 +1,10 @@
-import { Inngest } from '@prisma/client';
+import inngest from './client';
 import prisma from '../lib/prisma';
 // Inngest Function to save the order details in the database
 
-export const syncUserCreation = inngest .createFunction(
-    { id: 'sync-user-create'},
-    {event: 'clerk/user.created'},
-    async ({event}) => {
+export const syncUserCreation = inngest.createFunction(
+    { id: 'sync-user-create', triggers: { event: 'clerk/user.created' } },
+    async ({ event }) => {
         const {data} = event;
         await prisma.user.create({
             data: {
@@ -21,9 +20,8 @@ export const syncUserCreation = inngest .createFunction(
 // Inngest Function to save the order details in the database
 
 export const syncOrderCreation = inngest.createFunction(
-    { id: 'sync-order-update'},
-    { event: 'clerk/user.updated'},
-    async ({event}) => {
+    { id: 'sync-order-update', triggers: { event: 'clerk/user.updated' } },
+    async ({ event }) => {
         const { data } = event;
         await prisma.user.update({
             where: {
@@ -41,9 +39,8 @@ export const syncOrderCreation = inngest.createFunction(
 // Inngest Function to delete user from database 
 
 export const syncUserDeletion = inngest.createFunction(
-    { id: 'sync-user-delete'},
-    { event: 'clerk/user.deleted'},
-    async ({event}) => {
+    { id: 'sync-user-delete', triggers: { event: 'clerk/user.deleted' } },
+    async ({ event }) => {
         const {data} = event;
         await prisma.user.delete({
             where: {
